@@ -33,8 +33,7 @@ int main(int argc, char *argv[]) {
     const bool help = first == "--help" || first == "-h";
     if (command || help) {
         qputenv("QT_QPA_PLATFORM", "offscreen");
-        // A platform theme such as gtk3, which Omarchy sets for every app,
-        // opens a display of its own and exits when there is none.
+        // The GTK platform theme opens a display even with the offscreen platform.
         qunsetenv("QT_QPA_PLATFORMTHEME");
     }
 
